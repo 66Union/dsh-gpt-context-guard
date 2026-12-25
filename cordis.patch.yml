@@ -1,0 +1,7 @@
+# GPT 会话提前压缩守卫（gpt-context-guard）
+# 不替换、不关闭内置 compaction-basic；本插件只给已挂载的 ctx.compaction
+# 实例加一层按路由模型生效的阈值守卫。卸载后 effect 清理会恢复原方法。
+- insert:
+    - id: gpt-context-guard
+      name: 'dsh-gpt-context-guard'
+      config: {}

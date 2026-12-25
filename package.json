@@ -1,0 +1,57 @@
+{
+  "name": "dsh-gpt-context-guard",
+  "version": "0.2.0",
+  "description": "DeepSeek Harness plugin that lowers automatic context compaction to 26% / at most 272k tokens for GPT-family routes, including official OpenAI API models with long-context surcharge; other models keep DSH native thresholds.",
+  "type": "module",
+  "main": "./lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./policy": "./lib/policy.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib",
+    "locale/*.json",
+    "cordis.patch.yml",
+    "icon.svg",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test test/policy.test.mjs"
+  },
+  "keywords": [
+    "deepseek-harness",
+    "dsh",
+    "dsh-plugin",
+    "context",
+    "compaction",
+    "context-engineering",
+    "gpt",
+    "openai",
+    "token-cost",
+    "cost-saving"
+  ],
+  "license": "MIT",
+  "author": "66Union",
+  "homepage": "https://github.com/66Union/dsh-gpt-context-guard#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/66Union/dsh-gpt-context-guard.git"
+  },
+  "bugs": {
+    "url": "https://github.com/66Union/dsh-gpt-context-guard/issues"
+  },
+  "engines": {
+    "node": ">=20",
+    "dsh": "^0.3.0-rc.3"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}

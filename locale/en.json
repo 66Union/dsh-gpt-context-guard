@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "GPT context guard",
+    "description": "Cuts DSH's automatic compaction threshold to 26% of the context window, capped at 272k tokens, for GPT-family sessions on relays and for official OpenAI API GPT routes that charge long-context rates (including configured gpt-6.2/6.3 models). Official OpenAI models without a long-context multiplier keep DSH's native thresholds. No extra model calls, no changes to system prompts or tools."
+  }
+}
