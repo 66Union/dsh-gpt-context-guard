@@ -151,7 +151,7 @@ gpt-context-guard 包装的 compactPressure(agent, header, signal, …)
 
 ## 安装
 
-要求：DeepSeek Harness `0.3.0-rc.3` 系列（见[兼容性](#兼容性)），Node.js 20+。
+要求：DeepSeek Harness `>=0.3.0-rc.3 <0.5.0`（已在 `0.4.0-rc.2` 上实测，见[兼容性](#兼容性)），Node.js 20+。
 
 ### 方式 A：以 `link:` 依赖手动加入 profile（推荐）
 
@@ -174,7 +174,7 @@ gpt-context-guard 包装的 compactPressure(agent, header, signal, …)
 }
 ```
 
-3. 在 profile 目录安装依赖，生成 `node_modules/dsh-gpt-context-guard` 链接（DSH 0.3.0-rc.3 的 profile 使用 pnpm）：
+3. 在 profile 目录安装依赖，生成 `node_modules/dsh-gpt-context-guard` 链接（DSH 0.3.x / 0.4.x 的 profile 使用 pnpm）：
 
 ```powershell
 pnpm install --dir "$HOME/.dsh/profiles/desktop"
@@ -197,7 +197,7 @@ pnpm install --dir "$HOME/.dsh/profiles/desktop"
 
 ## 兼容性
 
-- 目标运行时：`@deepseek-ai/dsh-compaction-basic` `0.3.0-rc.3`（`engines.dsh: >=0.3.0-rc.3 <0.5.0`）。
+- 支持范围：`engines.dsh: >=0.3.0-rc.3 <0.5.0`；已在 DSH `0.4.0-rc.2` 的 `@deepseek-ai/dsh-compaction-basic` 上实测通过并处于 active 状态（`0.3.0-rc.3` 为最初开发基线）。
 - 依赖官方 `BasicCompactionEngine` 的内部方法 `compactPressure` 与已解析的 `config` 字段；这是非公开稳定 API。若未来 DSH 改名或将其私有化，插件激活时会显式抛错，不会静默失效；移除插件即可恢复。
 - 仅 Host 侧生效，不包含 Web UI 扩展。
 
