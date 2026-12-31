@@ -1,7 +1,7 @@
 {
   "name": "dsh-gpt-context-guard",
-  "version": "0.2.0",
-  "description": "DeepSeek Harness plugin that lowers automatic context compaction to 26% / at most 272k tokens for GPT-family routes, including official OpenAI API models with long-context surcharge; other models keep DSH native thresholds.",
+  "version": "0.3.0",
+  "description": "DeepSeek Harness plugin that lowers automatic context compaction to 26% / at most 272k tokens for GPT-family routes and calibrates the local estimate from actual provider usage; other models keep DSH native thresholds.",
   "type": "module",
   "main": "./lib/index.js",
   "exports": {
@@ -21,7 +21,7 @@
     "LICENSE"
   ],
   "scripts": {
-    "test": "node --test test/policy.test.mjs"
+    "test": "node --test test/*.test.mjs"
   },
   "keywords": [
     "deepseek-harness",
@@ -47,7 +47,7 @@
   },
   "engines": {
     "node": ">=20",
-    "dsh": "^0.3.0-rc.3"
+    "dsh": ">=0.3.0-rc.3 <0.5.0"
   },
   "dsh": {
     "bundle": {
